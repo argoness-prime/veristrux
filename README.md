@@ -47,4 +47,4 @@
 - **Self-Hosted 1080p Technical Reels:** [ViewDrift 29-Prime](https://veristrux.com/media/viewdrift_ue59_showcase.mp4) · [UE5 Doctor & Cinema Kit](https://veristrux.com/media/wave5/ue59_crash_and_cinema_16x9.mp4) · [35B MoE Silicon Tuner](https://veristrux.com/media/wave5/silicon_moe_35b_16gb_16x9.mp4)
 - **Dev.to Technical Articles:** https://dev.to/argoness-prime
 - **Engineering Discussions:** https://github.com/argoness-prime/veristrux/discussions/1
-- **Contact:** `argoness@veristrux.com`
+- **Security & Inquiries:** [veristrux.com](https://veristrux.com/) · [Private Vulnerability Reporting](https://github.com/argoness-prime/veristrux/security/advisories/new)
