@@ -102,12 +102,24 @@ iron-veil-core selftest</code></pre>
       var names = {
         "iron-veil-pro": "Veristrux Iron Veil + Token Miser Pro Kit (v1.3)",
         "silicon-tuner-pro": "Veristrux Hybrid Silicon Local-AI Tuner Pro (v1.1)",
-        "ue5-doctor": "Veristrux UE5 Build, Crash-Log & VRAM Doctor Pro (v1.1)",
-        "all-access-bundle": "Veristrux All-Access Agent & Silicon Pro Bundle (v1.1)"
+        "ue5-doctor": "Veristrux Build & VRAM Doctor for Unreal Engine (v1.1)",
+        "all-access-bundle": "Veristrux All-Access Pro Bundle (v1.1)",
+        "viewdrift-personal": "Veristrux ViewDrift (/ppd v1.5.0) — Personal License",
+        "viewdrift-studio": "Veristrux ViewDrift (/ppd v1.5.0) — Studio-5 License",
+        "ue59-cinema-kit": "Veristrux UE 5.9 Standalone -game Capture & -15.5 LUFS Toolkit",
+        "tokenczar-pro-monthly": "Veristrux Token Czar v2.0 Pro (Monthly Subscription)",
+        "tokenczar-pro-annual": "Veristrux Token Czar v2.0 Pro (Annual 3-Seat License)",
+        "rescue-ue5-249": "Veristrux 48-Hour UE 5.8/5.9 Cook, RDG & OpenXR 90 Hz Rescue ($249)",
+        "rescue-fleet-199": "Veristrux 48-Hour Claude Code / Cursor Prompt-Cache & MCP Audit ($199)",
+        "rescue-cinema-299": "Veristrux UE 5.9 Standalone -game Cinema Pipeline Setup — Standard ($299)",
+        "rescue-cinema-499": "Veristrux UE 5.9 Standalone -game Cinema & -15.5 LUFS Pipeline — Turnkey ($499)",
+        "commission-3d": "Veristrux Virtual Studio — 3D Character / UE 5.9 Control Rig Commission Deposit"
       };
+      var isService = sku && (sku.indexOf("rescue-") === 0 || sku.indexOf("commission-") === 0);
       if (sku && names[sku]) {
-        document.getElementById("sku-line").textContent =
-          "Order received for " + names[sku] + ". Your licensed ZIP archive is dispatched to your receipt email.";
+        document.getElementById("sku-line").textContent = isService
+          ? "Booking received for " + names[sku] + ". Reply to your receipt or email argoness@veristrux.com with your logs, stripped repro, or 3D reference sheet to kick off the milestone."
+          : "Order received for " + names[sku] + ". Your licensed archive or activation key is dispatched to your receipt email.";
       }
     })();
   </script>
