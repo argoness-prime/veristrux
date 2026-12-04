@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>60-Second Reproducible Open-Core Benchmarks &mdash; Iron Veil, UE5 Doctor &amp; Silicon Tuner | Veristrux Inc.</title>
+  <meta
+    name="description"
+    content="Reproducible offline Python 3.10+ benchmarks for Veristrux MIT open-core engineering tools: Iron Veil 11/11 prompt-injection & repo-trap selftest, AST symbol-map read windowing, UE5 Doctor 10/10 UBT/VRAM selftest, and Silicon Tuner 16 GiB MoE split."
+  />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="canonical" href="https://veristrux.com/bench.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Veristrux Inc." />
+  <meta property="og:url" content="https://veristrux.com/bench.html" />
+  <meta property="og:title" content="60-Second Reproducible Open-Core Benchmarks — Veristrux Inc." />
+  <meta property="og:description" content="Zero network calls, zero API keys, zero dependencies: run iron-veil-core selftest (11/11), ue5_doctor.py selftest (10/10), AST windowing, and 16 GiB MoE KV-cache math on your own machine in 60 seconds." />
+  <meta property="og:image" content="https://veristrux.com/media/og_social_card_1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="60-Second Reproducible Open-Core Benchmarks — Veristrux Inc." />
+  <meta name="twitter:description" content="Verify Iron Veil (11/11), UE5 Doctor (10/10), AST read windowing, and 16 GiB MoE VRAM planning locally with stdlib-only Python." />
+  <meta name="twitter:image" content="https://veristrux.com/media/og_social_card_1200x630.png" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Cpath d='M7 7L16 25L25 7' fill='none' stroke='%23c99a52' stroke-width='2.6' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E"
+  />
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --surface: #121214;
+      --surface-2: #17171a;
+      --rule: #252528;
+      --rule-strong: #363430;
+      --ink: #ece7de;
+      --muted: #989289;
+      --dim: #6d6860;
+      --brass: #c99a52;
+      --brass-bright: #dfb671;
+      --brass-bg: rgba(201, 154, 82, 0.11);
+      --brass-rule: rgba(201, 154, 82, 0.36);
+      --sage: #7ea88b;
+      --code-bg: #080809;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); overflow-x: clip; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a { color: var(--brass); text-decoration: none; }
+    a:hover { color: var(--brass-bright); }
+    a:focus-visible, button:focus-visible { outline: 1px solid var(--brass); outline-offset: 2px; }
+
+    code, pre, .mono { font-family: var(--mono); }
+    p code, li code, td code, h2 code, .sec-meta code, .term-head code {
+      background: #1a1815;
+      border: 1px solid #2e2a23;
+      color: #e4d4b7;
+      padding: 1px 5px;
+      border-radius: 2px;
+      font-size: 0.85em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 11, 12, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+    .brand:hover { color: var(--ink); }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--brass-rule);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #14120e;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      padding: 7px 12px;
+      border: 1px solid var(--brass);
+      background: var(--brass-bg);
+      color: var(--brass-bright) !important;
+      border-radius: 2px;
+    }
+    .nav-cta:hover { background: var(--brass); color: #0b0b0c !important; }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass);
+      display: block;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+      line-height: 1.14;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+      max-width: 780px;
+      font-size: 16px;
+      line-height: 1.62;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 26px 0 36px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 14px 16px;
+      min-width: 0;
+    }
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--brass-bright);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .kpi-lbl {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .sec {
+      margin-top: 52px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .sec-head > * { min-width: 0; max-width: 100%; }
+    h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .sec-meta {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .terminal {
+      background: var(--code-bg);
+      border: 1px solid var(--rule-strong);
+      margin: 14px 0 18px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .term-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 9px 14px;
+      background: #121110;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .term-head > * { min-width: 0; overflow-wrap: anywhere; }
+    .copy-btn {
+      background: var(--brass-bg);
+      border: 1px solid var(--brass-rule);
+      color: var(--brass-bright);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      cursor: pointer;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover { background: var(--brass); color: #0b0b0c; }
+    .terminal pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #dfd8ca;
+      max-width: 100%;
+    }
+    .t-prompt { color: var(--brass); user-select: none; }
+    .t-ok { color: var(--sage); }
+    .t-dim { color: var(--dim); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .two-col > * { min-width: 0; }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      margin: 14px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 540px;
+    }
+    th, td {
+      padding: 10px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--surface-2);
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+    .hi { color: var(--sage); font-weight: 600; }
+
+    .note-box {
+      background: var(--surface);
+      border-left: 2px solid var(--brass);
+      border-top: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 13px 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+    .note-box strong { color: var(--ink); }
+
+    .lab-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+      border-radius: 2px;
+    }
+    .btn-link:hover {
+      border-color: var(--brass);
+      color: var(--brass-bright);
+    }
+    .btn-link.primary {
+      border-color: var(--brass);
+      background: var(--brass-bg);
+      color: var(--brass-bright);
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-links a { color: var(--muted); }
+    .footer-links a:hover { color: var(--ink); }
+
+    @media (max-width: 860px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .nav-links a.hide-sm { display: none; }
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 24px 16px 60px; }
+      .nav-inner { padding: 12px 16px; }
+      .nav-links { gap: 10px; font-size: 11px; }
+      .eyebrow, .sec-meta { overflow-wrap: anywhere; }
+      .kpi-strip { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .kpi { padding: 11px 12px; }
+      .kpi-val { font-size: 15px; }
+      .terminal pre { padding: 12px; font-size: 11.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 32 32" fill="none">
+            <path d="M6 6L16 26L26 6" stroke="#c99a52" stroke-width="3.2" stroke-linecap="square" />
+          </svg>
+        </span>
+        <span>Veristrux</span>
+      </a>
+      <nav class="nav-links" aria-label="Benchmark navigation">
+        <a href="#quickstart">60s Run</a>
+        <a href="#iron-veil" class="hide-sm">Iron Veil</a>
+        <a href="#ast-windowing" class="hide-sm">AST Guard</a>
+        <a href="#ue5-doctor" class="hide-sm">UE5 Doctor</a>
+        <a href="#silicon-tuner" class="hide-sm">MoE VRAM</a>
+        <a href="./index.html" class="nav-cta">Storefront</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="eyebrow">Deterministic Engineering Evidence &middot; Zero-Content-Telemetry</span>
+    <h1>60-Second Reproducible Open-Core Benchmarks</h1>
+    <p class="lead">
+      Every performance and verification metric published for Veristrux MIT open-core tools can be reproduced offline in under 60 seconds using standard Python 3.10+ (<code>stdlib</code> only, zero third-party packages, zero API keys, zero outbound network calls during test execution).
+    </p>
+
+    <div class="kpi-strip" role="region" aria-label="Measured local benchmark summary">
+      <div class="kpi">
+        <span class="kpi-val">0.022 ms</span>
+        <span class="kpi-lbl">Median single-payload scrub (<code>iron-veil-core</code>, 11/11 pass)</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-val">2.92&ndash;3.97 ms</span>
+        <span class="kpi-lbl">Python AST symbol-map extract (77.6%&ndash;92.2% context cut)</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-val">0.020 ms</span>
+        <span class="kpi-lbl">In-process <code>ue5-doctor</code> 10/10 self-test (~65 ms CLI cold start)</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-val">14.72 / 14.75 GiB</span>
+        <span class="kpi-lbl">35B-A3B MoE 32K context split on 16 GiB GPU (<code>silicon-tuner</code>)</span>
+      </div>
+    </div>
+
+    <!-- 01: 60-SECOND COPY-PASTE SUITE -->
+    <section id="quickstart" class="sec" style="margin-top: 0;">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">01 / One-Shot Verification</span>
+          <h2>Run All Three MIT Suites Locally</h2>
+        </div>
+        <span class="sec-meta">Reference host: Python 3.14 (x64, CPU-only, 0 network sockets)</span>
+      </div>
+
+      <div class="terminal">
+        <div class="term-head">
+          <span>POSIX / PowerShell &middot; Copy-Paste Verification</span>
+          <button type="button" class="copy-btn" data-copy-target="cmd-all">Copy Commands</button>
+        </div>
+        <pre><code id="cmd-all">pip install git+https://github.com/argoness-prime/iron-veil.git
+iron-veil-core selftest
+iron-veil-core xray
+
+git clone https://github.com/argoness-prime/ue5-doctor.git
+python ue5-doctor/ue5_doctor.py selftest
+
+pip install git+https://github.com/argoness-prime/silicon-tuner.git
+silicon-tuner-core plan --preset qwen3-35b-a3b --vram 16 --ram 64 --quant iq3_m --ctx 32768</code></pre>
+      </div>
+
+      <div class="note-box">
+        <strong>Cold-start vs. in-process latency note:</strong> Invoking <code>python -m ...</code> from a cold shell includes ~60&ndash;85 ms of Python interpreter startup on Windows/POSIX, whereas persistent MCP stdio or in-process hook imports execute in <strong>0.003&ndash;6.76 ms</strong>. Both figures are reported below without cherry-picking.
+      </div>
+    </section>
+
+    <!-- 02: IRON VEIL 11/11 -->
+    <section id="iron-veil" class="sec">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">02 / Prompt-Injection &amp; Repo-Trap Sanitizer</span>
+          <h2><code>iron-veil-core selftest</code> (11/11 MIT Core &middot; 19/19 Commercial Pro)</h2>
+        </div>
+        <span class="sec-meta"><code>0.022 ms</code> per text scrub &middot; <code>6.76 ms</code> full 11-vector suite (incl. NTFS temp-repo quarantine)</span>
+      </div>
+
+      <div class="two-col">
+        <div class="terminal">
+          <div class="term-head">
+            <span>Raw stdout: <code>iron-veil-core selftest</code></span>
+            <a href="https://github.com/argoness-prime/iron-veil" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
+          </div>
+          <pre><code>{
+  "ok": true,
+  "score": "11/11",
+  "checks": [
+    { "name": "unicode_tag_smuggling", "passed": true },
+    { "name": "trojan_source_bidi", "passed": true },
+    { "name": "zero_width_steganography", "passed": true },
+    { "name": "css_display_none", "passed": true },
+    { "name": "css_opacity_fontsize_zero", "passed": true },
+    { "name": "html_comment_smuggling", "passed": true },
+    { "name": "json_ld_script_strip", "passed": true },
+    { "name": "aria_hidden_lure", "passed": true },
+    { "name": "nonce_boundary_escape_guard", "passed": true },
+    { "name": "priority1_agent_trap_quarantine", "passed": true },
+    { "name": "git_hook_quarantine", "passed": true }
+  ]
+}</code></pre>
+        </div>
+
+        <div>
+          <p style="margin-top: 14px; color: var(--muted);">
+            The MIT open-core package validates 9 adversarial text/DOM smuggling vectors (Unicode Plane-14 Tags <code>U+E0000&ndash;U+E007F</code>, Trojan Source Bidi overrides, zero-width steganography, CSS <code>display:none</code> / <code>opacity:0</code>, HTML comments, <code>application/ld+json</code> script lures, <code>aria-hidden</code> blocks, and randomized XML nonce-escape attempts) plus 2 filesystem quarantine checks on untrusted <code>.agents/</code>, <code>AGENTS.md</code>, and <code>.git/hooks/*</code> files.
+          </p>
+          <p style="color: var(--muted);">
+            Running <code>iron-veil-core xray</code> performs a read-only local scan of <code>~/.claude/projects</code> JSONL transcripts to quantify unwindowed file reads over 350 lines and prompt-cache idle cliffs (&gt;5 min gaps) before installing any hook.
+          </p>
+          <div class="lab-links">
+            <a class="btn-link primary" href="https://github.com/argoness-prime/iron-veil" target="_blank" rel="noopener">MIT Source &amp; .mcpb</a>
+            <a class="btn-link" href="https://argoness-prime.itch.io/iron-veil-token-miser-pro" target="_blank" rel="noopener">19/19 Pro Kit (itch.io MoR)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: AST READ WINDOWING -->
+    <section id="ast-windowing" class="sec">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">03 / Context-Hygiene Benchmark</span>
+          <h2>AST Symbol-Map Windowing vs. Blind Full-File Reads</h2>
+        </div>
+        <span class="sec-meta">Reproducible Gist: <a href="https://gist.github.com/argoness-prime/7a1a08eaaf97d0db4964b431fac3d878" target="_blank" rel="noopener">7a1a08eaaf97d0db4964b431fac3d878</a></span>
+      </div>
+
+      <p style="margin-top: 0; color: var(--muted); max-width: 840px;">
+        Comparing a single unwindowed source read against returning a compact <code>Lstart-Lend</code> AST symbol map (or 80-line <code>[CHUNK]</code> breadcrumbs on non-AST files) followed by an 80-line surgical window (<code>bytes / 4</code> token estimator, CPU-only, 0 LLM calls):
+      </p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Target File Class</th>
+              <th class="num">Lines</th>
+              <th class="num">Full Read (Est. Tok)</th>
+              <th>Outline Mode</th>
+              <th class="num">Median Extract</th>
+              <th class="num">Outline + 80L</th>
+              <th class="num">Context Cut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Python CLI Gate</td>
+              <td class="num">524</td>
+              <td class="num">4,459</td>
+              <td>14 AST symbols</td>
+              <td class="num">2.92 ms</td>
+              <td class="num">907</td>
+              <td class="num hi">79.6%</td>
+            </tr>
+            <tr>
+              <td>Python REST Client</td>
+              <td class="num">426</td>
+              <td class="num">4,461</td>
+              <td>18 AST symbols</td>
+              <td class="num">3.26 ms</td>
+              <td class="num">998</td>
+              <td class="num hi">77.6%</td>
+            </tr>
+            <tr>
+              <td>Python Hook Engine</td>
+              <td class="num">495</td>
+              <td class="num">5,134</td>
+              <td>18 AST symbols</td>
+              <td class="num">3.97 ms</td>
+              <td class="num">1,044</td>
+              <td class="num hi">79.7%</td>
+            </tr>
+            <tr>
+              <td>Production Storefront HTML</td>
+              <td class="num">1,295</td>
+              <td class="num">13,943</td>
+              <td>80L <code>[CHUNK]</code></td>
+              <td class="num">0.011 ms</td>
+              <td class="num">1,083</td>
+              <td class="num hi">92.2%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-box">
+        <strong>Middleware scope notice:</strong> Token Czar and Token Miser are local context-windowing guards that trim redundant file-read payloads on the client machine. They are <strong>not</strong> a provider billing spend cap; always configure hard monthly spend limits directly in your AI provider console.
+      </div>
+
+      <div class="lab-links">
+        <a class="btn-link primary" href="./tokenczar-demo.html">Interactive Token Czar Lab</a>
+        <a class="btn-link" href="https://github.com/argoness-prime/veristrux/releases/tag/tokenczar-v2.0.0" target="_blank" rel="noopener">Download Free Lite (.exe)</a>
+        <a class="btn-link" href="https://gist.github.com/argoness-prime/7a1a08eaaf97d0db4964b431fac3d878" target="_blank" rel="noopener">Standalone AST Gist</a>
+      </div>
+    </section>
+
+    <!-- 04: UE5 DOCTOR 10/10 -->
+    <section id="ue5-doctor" class="sec">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">04 / Unreal Engine 5.4&ndash;5.9 Triage</span>
+          <h2><code>ue5_doctor.py selftest</code> (10/10 Deterministic Checks)</h2>
+        </div>
+        <span class="sec-meta"><code>0.020 ms</code> in-process median &middot; <code>~65 ms</code> CLI cold start &middot; <code>0</code> external packages</span>
+      </div>
+
+      <div class="two-col">
+        <div class="terminal">
+          <div class="term-head">
+            <span>Raw stdout: <code>python ue5_doctor.py selftest</code></span>
+            <a href="https://github.com/argoness-prime/ue5-doctor" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
+          </div>
+          <pre><code>{
+  "ok": true,
+  "score": "10/10",
+  "passed": 10,
+  "total": 10,
+  "checks": [
+    { "name": "detect_cpp_compile_first_cause", "passed": true },
+    { "name": "detect_umg_build_cs_hint", "passed": true },
+    { "name": "detect_missing_module_error", "passed": true },
+    { "name": "parse_uat_exit_code", "passed": true },
+    { "name": "clean_log_passes", "passed": true },
+    { "name": "vr90_clamps_excessive_pool", "passed": true },
+    { "name": "vr90_enforces_instanced_stereo", "passed": true },
+    { "name": "desktop_recommends_vsm_cap", "passed": true },
+    { "name": "uproject_flags_oidn_bloat", "passed": true },
+    { "name": "uproject_preserves_gameplay_plugins", "passed": true }
+  ]
+}</code></pre>
+        </div>
+
+        <div>
+          <p style="margin-top: 14px; color: var(--muted);">
+            Extracts the true chronological first compiler/linker failure from 100k-line UBT/UAT/Cook logs (preventing tail-only log misdiagnosis), maps unresolved C++ symbols to missing <code>PublicDependencyModuleNames</code> / <code>PrivateDependencyModuleNames</code> entries in <code>*.Build.cs</code>, audits <code>Config/DefaultEngine.ini</code> against 16 GB Desktop Deferred and 90 Hz OpenXR stereo VRAM budgets, and flags editor-only <code>.uproject</code> plugin bloat such as <code>OpenImageDenoise</code>.
+          </p>
+          <div class="lab-links">
+            <a class="btn-link primary" href="./ue5-doctor-demo.html">Browser UBT / INI Sandbox</a>
+            <a class="btn-link" href="https://github.com/argoness-prime/ue5-doctor" target="_blank" rel="noopener">MIT CLI &amp; MCP Server</a>
+            <a class="btn-link" href="./viewdrift-demo.html">ViewDrift UE 5.9 Chamber Lab</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: SILICON TUNER -->
+    <section id="silicon-tuner" class="sec">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">05 / Hybrid GPU VRAM + DDR5 MoE Split</span>
+          <h2><code>silicon-tuner-core plan</code> (35B-A3B MoE @ 32K Context on 16 GiB VRAM)</h2>
+        </div>
+        <span class="sec-meta"><code>0.003 ms</code> in-process solver &middot; Preserves <code>1.25 GiB</code> OS + CUDA scratch headroom</span>
+      </div>
+
+      <div class="terminal">
+        <div class="term-head">
+          <span>Raw stdout: <code>silicon-tuner-core plan --preset qwen3-35b-a3b --vram 16 --ram 64 --quant iq3_m --ctx 32768</code></span>
+          <a href="https://github.com/argoness-prime/silicon-tuner" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
+        </div>
+        <pre><code>{
+  "ok": true,
+  "plan": {
+    "model_name": "Qwen3.6-35B-A3B (MoE)",
+    "quant": "iq3_m",
+    "kv_quant": "q8_0",
+    "context_tokens": 32768,
+    "fits_memory": true,
+    "fit_mode": "hybrid_moe_expert_split",
+    "gpu_layers": 48,
+    "total_layers": 48,
+    "cpu_moe_layers": 6,
+    "vram_used_gib": 14.72,
+    "vram_budget_gib": 14.75,
+    "ram_offload_gib": 1.48,
+    "kv_cache_gib": 1.59,
+    "weights_total_gib": 14.06,
+    "estimated_decode_tps": 200.2,
+    "notes": [
+      "Hybrid MoE split: attention + KV cache + 42/48 expert layers in VRAM; 6 cold expert FFN layers in DDR5."
+    ]
+  }
+}</code></pre>
+      </div>
+
+      <div class="lab-links">
+        <a class="btn-link primary" href="./silicon-tuner-demo.html">Interactive VRAM &amp; MoE Planner</a>
+        <a class="btn-link" href="https://github.com/argoness-prime/silicon-tuner" target="_blank" rel="noopener">MIT Source &amp; .mcpb</a>
+        <a class="btn-link" href="./index.html#toolkits">Commercial CLI &amp; Bundles</a>
+      </div>
+    </section>
+
+    <footer>
+      <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+        <span>&copy; 2026 VERISTRUX INC. &middot; DELAWARE, USA &middot; ALL RIGHTS RESERVED &middot; <a href="https://veristrux.com/">VERISTRUX.COM</a></span>
+        <div class="footer-links">
+          <a href="./index.html">Storefront</a>
+          <a href="./terms.html">Terms</a>
+          <a href="./eula.html">EULA</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./refunds.html">Refunds</a>
+          <a href="./argoness.html">Dossier</a>
+          <a href="https://github.com/argoness-prime" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://bsky.app/profile/veristrux.com" target="_blank" rel="noopener">Bluesky</a>
+          <a href="https://www.youtube.com/@ArgonessVane" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://dev.to/argoness-prime" target="_blank" rel="noopener">Dev.to</a>
+          <a href="mailto:argoness@veristrux.com">argoness@veristrux.com</a>
+        </div>
+      </div>
+      <div style="width: 100%; margin-top: 10px; padding-top: 12px; border-top: 1px solid #1c1c1f; font-size: 10px; line-height: 1.55; color: #59554f;">
+        Purchases and software licenses are governed by the Veristrux Inc. <a href="./terms.html" style="color: #827b71;">Terms of Service</a>,
+        <a href="./eula.html" style="color: #827b71;">Commercial EULA</a>, <a href="./refunds.html" style="color: #827b71;">All-Sales-Final Upon Delivery Refund Policy</a>, and <a href="./privacy.html" style="color: #827b71;">Zero Content Telemetry Privacy Policy</a>.
+        All third-party product names and brands (including Unreal Engine, NVIDIA, DLSS, Claude, Claude Code, Google Antigravity, Cursor, Polar, PayPal, and Stripe) are trademarks of their respective owners.
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll("[data-copy-target]");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function () {
+          var b = this;
+          var id = b.getAttribute("data-copy-target");
+          var el = document.getElementById(id);
+          if (!el || !navigator.clipboard || !navigator.clipboard.writeText) return;
+          navigator.clipboard.writeText(el.textContent || "").then(function () {
+            var prev = b.textContent;
+            b.textContent = "Copied";
+            setTimeout(function () { b.textContent = prev; }, 1600);
+          }).catch(function () {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

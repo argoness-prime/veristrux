@@ -32,3 +32,4 @@ Veristrux Inc. (Delaware, USA) builds local-first developer infrastructure, Unre
 - [Commercial EULA](https://veristrux.com/eula.html)
 - [Terms of Service](https://veristrux.com/terms.html)
 - [Refund Policy](https://veristrux.com/refunds.html)
+- [60-Second Reproducible Open-Core Benchmarks](https://veristrux.com/bench.html): Raw stdout & latency measurements for `iron-veil-core selftest` (11/11), AST symbol-map windowing, `ue5_doctor.py selftest` (10/10), and `silicon-tuner-core plan`.
