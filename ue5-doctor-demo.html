@@ -50,26 +50,25 @@
       },
       {
         "@type": "SoftwareApplication",
-        "name": "UE5 Build, Crash-Log & VRAM Doctor (MIT CLI + MCP v1.1.0)",
-        "softwareVersion": "1.1.0",
+        "name": "Build, Crash-Log & VRAM Doctor for Unreal Engine (v1.2)",
+        "softwareVersion": "1.2.0",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Windows, Linux, macOS",
-        "url": "https://github.com/argoness-prime/ue5-doctor",
+        "url": "https://veristrux.com/#toolkits",
         "image": "https://veristrux.com/media/og_ue5_doctor_lab.png",
         "offers": [
           {
             "@type": "Offer",
-            "name": "MIT Open-Core CLI & Official MCP Server",
-            "price": "0",
+            "name": "Commercial Source Package (Polar.sh MoR)",
+            "price": "15.00",
             "priceCurrency": "USD",
-            "url": "https://github.com/argoness-prime/ue5-doctor"
+            "url": "https://buy.polar.sh/polar_cl_6fArpox2E08QxPyhfucFEHU2To0cJUeAYMYHX1pPc3g"
           },
           {
             "@type": "Offer",
-            "name": "Packaged Commercial Toolkit ZIP",
+            "name": "Indie Edition ZIP (itch.io MoR)",
             "price": "5.00",
             "priceCurrency": "USD",
-            "priceValidUntil": "2026-12-02",
             "url": "https://argoness-prime.itch.io/ue5-build-vram-doctor"
           }
         ]
@@ -1095,28 +1094,28 @@
         <!-- Card 3: UE5 Build, Crash-Log & VRAM Doctor -->
         <article class="sku-card">
           <div>
-            <span class="sku-tag">MIT Open-Core CLI + MCP &middot; Packaged Toolkit</span>
+            <span class="sku-tag">Commercial CLI + Stdio MCP v1.2 &middot; Instant ZIP</span>
             <h3>Build, Crash-Log &amp; VRAM Doctor for UE5</h3>
             <div class="price-line">
-              <span class="price-big">MIT</span>
-              <span class="price-note">Open-Core CLI &amp; MCP &middot; $15 Commercial ZIP</span>
+              <span class="price-big">$15</span>
+              <span class="price-note">One-Time Commercial ZIP &middot; $5 Indie on itch.io</span>
             </div>
             <p style="margin:0;color:var(--muted);font-size:13.5px;">
-              Listed on the <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.argoness-prime%2Fue5-doctor/versions/latest" target="_blank" rel="noopener">Official MCP Registry (<code>io.github.argoness-prime/ue5-doctor</code>)</a> &mdash; run the zero-dep Python 3.10+ CLI &amp; <code>stdio</code> MCP server in CI or Claude Code, or license the packaged Pro kit:
+              Zero-dependency Python 3.10+ commercial CLI, automated <code>.Build.cs</code> patcher, and local <code>stdio</code> MCP server for CI, Claude Code, and Cursor:
             </p>
-            <pre class="cmd-snippet" id="ueDocCmdSnippet"># Add Agent Skill (Claude Code / Cursor / AGY):
-npx skills add argoness-prime/ue5-doctor
-
-# Register local stdio MCP server (v1.1.0 wheel):
-claude mcp add ue5-doctor -- uvx --from https://github.com/argoness-prime/ue5-doctor/releases/download/v1.1.0/ue5_doctor-1.1.0-py3-none-any.whl ue5-doctor mcp</pre>
+            <ul class="feat-list">
+              <li>100K-line UBT/UAT/Cook root-cause scanner &amp; idempotent <code>--apply-build-cs</code> injector</li>
+              <li>Desktop Deferred &amp; OpenXR 90 Hz <code>DefaultEngine.ini</code> auditor (<code>--write-override</code>)</li>
+              <li>Bundled local <code>stdio</code> MCP server (<code>triage_ue5_log</code>, <code>audit_ue5_ini</code>, <code>trim_ue5_uproject</code>)</li>
+            </ul>
           </div>
           <div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <a class="btn" href="https://github.com/argoness-prime/ue5-doctor" target="_blank" rel="noopener">MIT GitHub Repo &nearr;</a>
-              <a class="btn btn-brass" href="https://buy.polar.sh/polar_cl_6fArpox2E08QxPyhfucFEHU2To0cJUeAYMYHX1pPc3g" target="_blank" rel="noopener">Packaged Kit &mdash; $15 &rarr;</a>
+              <a class="btn btn-brass" href="https://buy.polar.sh/polar_cl_6fArpox2E08QxPyhfucFEHU2To0cJUeAYMYHX1pPc3g" target="_blank" rel="noopener">Polar.sh &mdash; $15 &rarr;</a>
+              <a class="btn" href="https://argoness-prime.itch.io/ue5-build-vram-doctor" target="_blank" rel="noopener">itch.io Indie &mdash; $5 &nearr;</a>
             </div>
             <p class="card-meta">
-              $15 one-time ZIP via Polar.sh MoR (also on <a href="https://argoness-prime.itch.io/ue5-build-vram-doctor" target="_blank" rel="noopener">itch.io</a>). Need hands-on C++20/RDG triage? <a href="./index.html#rescues">Book a 48h Async Rescue</a>.
+              One-time commercial license via Polar.sh or itch.io MoR (<a href="./eula.html">Commercial EULA</a> &middot; <a href="https://buy.polar.sh/polar_cl_OiHCEOTX9ovzwEUrH96Joo7mncVDINoG2l8Gg1fFWeH" target="_blank" rel="noopener">All-Access 3-Kit Bundle $49</a>). Need hands-on C++20/RDG triage? <a href="./index.html#rescues">Book a 48h Async Rescue</a>.
             </p>
           </div>
         </article>

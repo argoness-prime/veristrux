@@ -81,9 +81,10 @@
       <p id="sku-line">Your commercial ZIP archive is dispatched to the email address on your receipt.</p>
       <p>Need delivery to an alternate developer email or a custom team invoice? Write to <a href="mailto:argoness@veristrux.com?subject=Veristrux%20Order%20Fulfillment">argoness@veristrux.com</a> with your transaction ID.</p>
 
-      <h3 style="color: var(--ink); font-family: Georgia, serif; font-weight: 400; margin-top: 28px;">Open-Core Quickstart</h3>
-      <pre><code>pip install git+https://github.com/argoness-prime/iron-veil.git
-iron-veil-core selftest</code></pre>
+      <h3 style="color: var(--ink); font-family: Georgia, serif; font-weight: 400; margin-top: 28px;">Commercial ZIP Quickstart</h3>
+      <pre><code># Extract your downloaded commercial archive and install offline:
+pip install .
+python -m pytest -q</code></pre>
 
       <a class="btn" href="./index.html">&larr; Return to Veristrux Storefront</a>
       <p style="margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--rule); font-family: ui-monospace, Consolas, monospace; font-size: 11px;">
@@ -100,10 +101,10 @@ iron-veil-core selftest</code></pre>
       var params = new URLSearchParams(window.location.search);
       var sku = params.get("sku");
       var names = {
-        "iron-veil-pro": "Veristrux Iron Veil + Token Miser Pro Kit (v1.3)",
-        "silicon-tuner-pro": "Veristrux Hybrid Silicon Local-AI Tuner Pro (v1.1)",
-        "ue5-doctor": "Veristrux Build & VRAM Doctor for Unreal Engine (v1.1)",
-        "all-access-bundle": "Veristrux All-Access Pro Bundle (v1.1)",
+        "iron-veil-pro": "Veristrux Iron Veil + Token Miser Pro Kit (v1.4)",
+        "silicon-tuner-pro": "Veristrux Hybrid Silicon Local-AI Tuner Pro (v1.2)",
+        "ue5-doctor": "Veristrux Build & VRAM Doctor for Unreal Engine (v1.2)",
+        "all-access-bundle": "Veristrux All-Access Pro Bundle (v1.2)",
         "viewdrift-personal": "Veristrux ViewDrift (/ppd v1.5.0) — Personal License",
         "viewdrift-studio": "Veristrux ViewDrift (/ppd v1.5.0) — Studio-5 License",
         "ue59-cinema-kit": "Veristrux UE 5.9 Standalone -game Capture & -15.5 LUFS Toolkit",

@@ -7,7 +7,8 @@
 - **Support & Studio Licensing:** mailto:argoness@veristrux.com
 - **GitHub Organization / Engineering Lab:** https://github.com/argoness-prime
 - **Merchants of Record:** Polar.sh (`https://buy.polar.sh/...`) and itch.io (`https://argoness-prime.itch.io`)
-- **Privacy Invariant:** Zero-Content-Telemetry across all interactive browser labs, MIT CLI/MCP servers, and desktop utilities. Source code, prompts, UBT/Cook logs, `DefaultEngine.ini` files, and 3D meshes never leave the user's local machine.
+- **Privacy Invariant:** Zero-Content-Telemetry across all interactive browser labs, commercial CLI/MCP packages, and desktop utilities. Source code, prompts, UBT/Cook logs, `DefaultEngine.ini` files, and 3D meshes never leave the user's local machine.
+- **License Invariant:** All Veristrux software packages, plugins, and source toolkits are proprietary commercial software (`All Rights Reserved` — governed by https://veristrux.com/eula.html).
 
 ---
 
@@ -57,53 +58,32 @@ All five interactive labs and benchmark references execute 100% locally with zer
     - *Physical GPU Card Ceiling (`w/ 1.25 GiB OS/DWM Reserve`):* `15.89 / 16.00 GiB` (`0.11 GiB` hard margin preventing DX12 shared-memory demotion)
     - *Host DDR5-6400 Cold-Expert Pool:* `7.26 / 60.00 GiB` (`21/48` cold expert FFN layers via `--n-cpu-moe 21`; `3.2B / 35.0B` = `1.81 GiB` active weights routed per token; `102.4 GB/s` theoretical peak for dual-channel 64-bit DDR5-6400 = `2 * 8 B * 6.4 GT/s`).
 
-### 1.5 60-Second Reproducible Open-Core Benchmarks (`/bench.html`)
+### 1.5 Deterministic Verification & Latency Benchmarks (`/bench.html`)
 - **URL:** https://veristrux.com/bench.html
-- **Domain:** Self-contained, offline Python 3.10+ stdlib verification harness for all three Veristrux MIT open-core packages (zero network calls, zero API keys, zero third-party dependencies).
-- **Reproducible Suites:**
-  - `iron-veil-core selftest`: `11/11` prompt-injection, Unicode Tag (`U+E0000`–`U+E007F`), Trojan-Source Bidi (`CVE-2021-42574`), hidden DOM lure, and Priority-1 repo-trap quarantine checks (`~0.022 ms/scrub`).
-  - `ue5-doctor selftest`: `10/10` UnrealBuildTool `LNK2019` `.h` Public vs `.cpp` Private module attribution, `DefaultEngine.ini` Desktop Deferred vs OpenXR 90 Hz VRAM budget checks, and `.uproject` plugin bloat trims (`~0.020 ms/check`).
+- **Domain:** Self-contained offline Python 3.10+ verification metrics shipped inside all Veristrux commercial toolkits (zero network calls, zero API keys, zero third-party dependencies).
+- **Verified Suites:**
+  - `Iron Veil + Token Miser Pro (v1.4)`: `19/19` Pro canary suite across `PreToolUse` secret airgaps, shell RCE/exfil blocks, Unicode Tag (`U+E0000`–`U+E007F`), Trojan-Source Bidi (`CVE-2021-42574`), hidden DOM lures, and Priority-1 repo-trap quarantine (`~0.022 ms/scrub`).
+  - `Build & VRAM Doctor for Unreal Engine (v1.2)`: `10/10` UnrealBuildTool `LNK2019` `.h` Public vs `.cpp` Private module attribution, idempotent `--apply-build-cs` patcher, `DefaultEngine.ini` Desktop Deferred vs OpenXR 90 Hz VRAM budget checks, and `.uproject` plugin bloat trims (`~0.020 ms/check`).
   - `<=350`-Line AST Symbol-Map Read Windowing: Measured `77.6–92.2%` per-read context reduction vs full-file dumps while preserving exact `Lstart-Lend` function/class coordinates.
-  - `silicon-tuner-core selftest`: Deterministic `1,610,612,736`-element GQA KV-cache byte math and `16 GiB` physical VRAM (`1.25 GiB` OS/DWM reserve separated) MoE split verification.
+  - `Hybrid Silicon Local-AI Tuner Pro (v1.2)`: Deterministic `1,610,612,736`-element GQA KV-cache byte math and `16 GiB` physical VRAM (`1.25 GiB` OS/DWM reserve separated) MoE split verification.
 
 ---
 
-## 2. Official MCP Registry Servers (`3 / 3` Active on `registry.modelcontextprotocol.io`)
+## 2. Commercial CLI & Local `stdio` MCP Toolkits (Proprietary — All Rights Reserved)
 
-All three MIT open-core packages run with **zero third-party Python dependencies** (`Python >= 3.10` stdlib only) over `stdio` JSON-RPC 2.0.
+All three commercial Python toolkits execute with **zero third-party Python dependencies** (`Python >= 3.10` stdlib only) and include local `stdio` JSON-RPC 2.0 MCP servers inside the commercial ZIP archive.
 
-### 2.1 `io.github.argoness-prime/iron-veil` (`v1.3.0`)
-- **Repository:** https://github.com/argoness-prime/iron-veil
-- **Registry Endpoint:** https://registry.modelcontextprotocol.io/v0.1/servers/io.github.argoness-prime%2Firon-veil/versions/latest
-- **Glama Directory:** https://glama.ai/mcp/servers/argoness-prime/iron-veil
-- **Quickstart:**
-  ```bash
-  claude mcp add iron-veil -- uvx --from https://github.com/argoness-prime/iron-veil/releases/download/v1.3.0/iron_veil_core-1.3.0-py3-none-any.whl iron-veil-core mcp
-  npx skills add argoness-prime/iron-veil
-  ```
-- **Tools & CLI Commands:** `PreToolUse` secret airgap (`11/11` open-core selftest), Unicode/Bidi & hidden DOM prompt-injection sanitizer, `quarantine-repo` for third-party clones, `<=350`-line AST read guard, and `iron-veil-core xray` offline Claude Code transcript auditor.
+### 2.1 Iron Veil + Token Miser Pro (`v1.4`)
+- **Checkout:** https://buy.polar.sh/polar_cl_Ky48B8SjP7hSa6M4IvWtVEC5bTYDogxVcO7t148TQ9i (`$29` Polar.sh) · https://argoness-prime.itch.io/iron-veil-token-miser-pro (`$5` itch.io Indie)
+- **Tools & CLI Commands:** Fail-closed `PreToolUse` secret airgap (`19/19` Pro canary suite), Unicode/Bidi & hidden DOM prompt-injection sanitizer, `quarantine-repo` for third-party clones, `<=350`-line AST read guard, `iron-veil-core xray` offline Claude Code transcript auditor, and local `stdio` MCP server.
 
-### 2.2 `io.github.argoness-prime/ue5-doctor` (`v1.1.0`)
-- **Repository:** https://github.com/argoness-prime/ue5-doctor
-- **Registry Endpoint:** https://registry.modelcontextprotocol.io/v0.1/servers/io.github.argoness-prime%2Fue5-doctor/versions/latest
-- **Glama Directory:** https://glama.ai/mcp/servers/argoness-prime/ue5-doctor
-- **Quickstart:**
-  ```bash
-  claude mcp add ue5-doctor -- uvx --from https://github.com/argoness-prime/ue5-doctor/releases/download/v1.1.0/ue5_doctor-1.1.0-py3-none-any.whl ue5-doctor mcp
-  npx skills add argoness-prime/ue5-doctor
-  ```
-- **Exposed MCP Tools:** `triage_ue5_log`, `audit_ue5_ini`, `trim_ue5_uproject`.
+### 2.2 Build, Crash-Log & VRAM Doctor for Unreal Engine (`v1.2`)
+- **Checkout:** https://buy.polar.sh/polar_cl_6fArpox2E08QxPyhfucFEHU2To0cJUeAYMYHX1pPc3g (`$15` Polar.sh) · https://argoness-prime.itch.io/ue5-build-vram-doctor (`$5` itch.io Indie)
+- **Tools & CLI Commands:** `triage-log` (with `--apply-build-cs` idempotent `.Build.cs` injector), `audit-ini` (with `--write-override` for Desktop Deferred & OpenXR 90 Hz), `trim-uproject`, and local `stdio` MCP server (`triage_ue5_log`, `audit_ue5_ini`, `trim_ue5_uproject`).
 
-### 2.3 `io.github.argoness-prime/silicon-tuner` (`v1.1.0`)
-- **Repository:** https://github.com/argoness-prime/silicon-tuner
-- **Registry Endpoint:** https://registry.modelcontextprotocol.io/v0.1/servers/io.github.argoness-prime%2Fsilicon-tuner/versions/latest
-- **Glama Directory:** https://glama.ai/mcp/servers/argoness-prime/silicon-tuner
-- **Quickstart:**
-  ```bash
-  claude mcp add silicon-tuner -- uvx --from https://github.com/argoness-prime/silicon-tuner/releases/download/v1.1.0/silicon_tuner_core-1.1.0-py3-none-any.whl silicon-tuner-core mcp
-  npx skills add argoness-prime/silicon-tuner
-  ```
-- **Exposed MCP Tools:** `plan_hybrid_moe_split`, `compute_gqa_kv_cache`.
+### 2.3 Hybrid Silicon Local-AI Tuner Pro (`v1.2`)
+- **Checkout:** https://buy.polar.sh/polar_cl_TVRrxqrnOe6dEY5t90PvtwiVR38yJ1vzYBGBE249JMB (`$24` Polar.sh)
+- **Tools & CLI Commands:** `plan_hybrid_moe_split`, `compute_gqa_kv_cache`, `llama.cpp` / `Ollama` / `vLLM` config generator, p50/p95 TTFT & TPS benchmark CLI, and local `stdio` MCP server.
 
 ---
 
@@ -119,10 +99,10 @@ Polar.sh and itch.io act as Merchants of Record handling global tax/VAT and inst
 | **Token Czar v2.0 Pro — Monthly** | Subscription (2 seats, auto-renews) | **$12.00/mo** | https://buy.polar.sh/polar_cl_dQXZToDEEbTQFeeGtSXEsnAQ34XAFUBWAEMwU0FsX9X |
 | **Token Czar v2.0 Lite (.exe)** | Free Windows 10/11 Host | **$0.00** | https://github.com/argoness-prime/veristrux/releases/download/tokenczar-v2.0.0/TokenCzar-Setup-v2.0.0.exe |
 | **UE 5.9 Cinema Capture & `-15.5 LUFS` Kit** | One-time Studio ZIP | **$49.00** (Polar) / **$29.00** (itch.io) | https://buy.polar.sh/polar_cl_PD2J6tSXYKF8gG2KDYvfKRU2t28wIo0Zs8EF71r1Tgz · https://argoness-prime.itch.io/ue59-cinema-capture-kit |
-| **Hybrid Silicon Local-AI Tuner Pro (`v1.1`)** | One-time Commercial Python ZIP | **$24.00** | https://buy.polar.sh/polar_cl_TVRrxqrnOe6dEY5t90PvtwiVR38yJ1vzYBGBE249JMB |
-| **Iron Veil + Token Miser Pro (`v1.3`)** | One-time Commercial Python ZIP | **$29.00** (Polar) / **$5.00** (itch.io) | https://buy.polar.sh/polar_cl_Ky48B8SjP7hSa6M4IvWtVEC5bTYDogxVcO7t148TQ9i · https://argoness-prime.itch.io/iron-veil-token-miser-pro |
-| **UE5 Build, Crash-Log & VRAM Doctor (`v1.1`)** | One-time Commercial Python ZIP | **$15.00** (Polar) / **$5.00** (itch.io) | https://buy.polar.sh/polar_cl_6fArpox2E08QxPyhfucFEHU2To0cJUeAYMYHX1pPc3g · https://argoness-prime.itch.io/ue5-build-vram-doctor |
-| **Veristrux All-Access 3-Kit Pro Bundle (`v1.1`)** | One-time Bundle (All 3 CLI Kits) | **$49.00** (save $19) | https://buy.polar.sh/polar_cl_OiHCEOTX9ovzwEUrH96Joo7mncVDINoG2l8Gg1fFWeH |
+| **Hybrid Silicon Local-AI Tuner Pro (`v1.2`)** | One-time Commercial Python ZIP | **$24.00** | https://buy.polar.sh/polar_cl_TVRrxqrnOe6dEY5t90PvtwiVR38yJ1vzYBGBE249JMB |
+| **Iron Veil + Token Miser Pro (`v1.4`)** | One-time Commercial Python ZIP | **$29.00** (Polar) / **$5.00** (itch.io) | https://buy.polar.sh/polar_cl_Ky48B8SjP7hSa6M4IvWtVEC5bTYDogxVcO7t148TQ9i · https://argoness-prime.itch.io/iron-veil-token-miser-pro |
+| **Build, Crash-Log & VRAM Doctor (`v1.2`)** | One-time Commercial Python ZIP | **$15.00** (Polar) / **$5.00** (itch.io) | https://buy.polar.sh/polar_cl_6fArpox2E08QxPyhfucFEHU2To0cJUeAYMYHX1pPc3g · https://argoness-prime.itch.io/ue5-build-vram-doctor |
+| **Veristrux All-Access 3-Kit Pro Bundle (`v1.2`)** | One-time Bundle (All 3 CLI Kits) | **$49.00** (save $19) | https://buy.polar.sh/polar_cl_OiHCEOTX9ovzwEUrH96Joo7mncVDINoG2l8Gg1fFWeH |
 
 ---
 
