@@ -870,8 +870,8 @@
         <h1><span>&lt;2 ms</span> GQA KV-Cache &amp; Sparse MoE Hybrid Split Planner</h1>
         <p class="intro-sub">Exact <code>2 &times; L &times; H_kv &times; d &times; ctx</code> element accounting &amp; separated GPU App vs Physical DWM VRAM ledgers &mdash; zero unmeasured throughput claims.</p>
       </div>
-      <a class="mcp-pill-link" href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.argoness-prime%2Fsilicon-tuner/versions/latest" target="_blank" rel="noopener">
-        Official MCP Registry: <strong>io.github.argoness-prime/silicon-tuner@1.1.0</strong> &nearr;
+      <a class="mcp-pill-link" href="https://buy.polar.sh/polar_cl_TVRrxqrnOe6dEY5t90PvtwiVR38yJ1vzYBGBE249JMB" target="_blank" rel="noopener">
+        Commercial CLI + Stdio MCP: <strong>Silicon Tuner Pro v1.2 ($24)</strong> &rarr;
       </a>
     </div>
 
@@ -1119,7 +1119,7 @@
               <div class="cmd-tab-group" role="tablist" aria-label="Runtime configuration format">
                 <button type="button" class="btn active" data-cmdtab="llama">llama-server CLI</button>
                 <button type="button" class="btn" data-cmdtab="ollama">Ollama Modelfile</button>
-                <button type="button" class="btn" data-cmdtab="mcp">Official MCP v1.1.0</button>
+                <button type="button" class="btn" data-cmdtab="mcp">Silicon Pro CLI &amp; MCP</button>
               </div>
               <button type="button" class="btn btn-brass" id="btnCopyCmd" style="padding:3px 10px;font-size:10px;">Copy Command</button>
             </div>
@@ -1501,12 +1501,12 @@
 
         var cliPreset = (state.presetKey === 'llama3-70b-dense') ? 'llama3-70b-dense' : 'qwen3-35b-a3b';
         var mcpCmd = [
-          '# Official MCP Registry: io.github.argoness-prime/silicon-tuner@1.1.0',
-          'claude mcp add silicon-tuner -- uvx --from https://github.com/argoness-prime/silicon-tuner/releases/download/v1.1.0/silicon_tuner_core-1.1.0-py3-none-any.whl silicon-tuner-core mcp',
+          '# Hybrid Silicon Local-AI Tuner Pro (v1.2 Commercial ZIP — https://veristrux.com/#toolkits):',
+          'pip install ./veristrux-silicon-tuner-pro-v1.2',
+          'claude mcp add silicon-tuner -- silicon-tuner-core mcp',
           '',
-          '# Run deterministic CLI plan & 8/8 offline selftest:',
-          'uvx --from https://github.com/argoness-prime/silicon-tuner/releases/download/v1.1.0/silicon_tuner_core-1.1.0-py3-none-any.whl silicon-tuner-core plan --preset ' + cliPreset + ' --vram ' + state.vramGib + ' --ram ' + state.ramGib + ' --quant ' + state.quant + ' --ctx ' + ctx,
-          'npx skills add argoness-prime/silicon-tuner'
+          '# Run deterministic CLI plan & p50/p95 TTFT streaming benchmark:',
+          'veristrux-silicon-tuner plan --preset ' + cliPreset + ' --vram ' + state.vramGib + ' --ram ' + state.ramGib + ' --quant ' + state.quant + ' --ctx ' + ctx
         ].join('\n');
 
         return {

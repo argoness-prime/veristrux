@@ -1790,11 +1790,11 @@
       var btn = document.getElementById("copy-quickstart");
       if (btn) {
         var cmds = [
-          "pip install git+https://github.com/argoness-prime/iron-veil.git",
-          "iron-veil-core selftest",
+          "pip install ./veristrux-iron-veil-pro-v1.4",
+          "veristrux-iron-veil canary",
           "iron-veil-core xray",
-          "git clone https://github.com/argoness-prime/ue5-doctor.git",
-          "python ue5-doctor/ue5_doctor.py selftest"
+          "python ue5_doctor.py selftest",
+          "python ue5_doctor.py triage-log Saved/Logs/UBT.log --apply-build-cs Source/MyGame/MyGame.Build.cs"
         ].join("\n");
         btn.addEventListener("click", function () {
           if (navigator.clipboard && navigator.clipboard.writeText) {
