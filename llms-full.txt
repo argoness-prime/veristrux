@@ -11,9 +11,9 @@
 
 ---
 
-## 1. Interactive Client-Side Browser Labs (`4 / 4` Live `HTTP 200`)
+## 1. Interactive Client-Side Browser Labs & Reproducible Benchmarks (`5 / 5` Live `HTTP 200`)
 
-All four sandboxes execute 100% locally in the visitor's browser with zero signup, zero cookies, and zero backend uploads.
+All five interactive labs and benchmark references execute 100% locally with zero signup, zero cookies, and zero backend uploads.
 
 ### 1.1 ViewDrift (`/ppd v1.5.0`) — Showcase & 4-Pillar Spatial Verification Walkthrough
 - **URL:** https://veristrux.com/viewdrift-demo.html
@@ -56,6 +56,15 @@ All four sandboxes execute 100% locally in the visitor's browser with zero signu
     - *GPU Application Budget (`Physical - 1.25 GiB DWM`):* `14.64 / 14.75 GiB` (`3.16 GiB` Shared Attention/Router + `9.34 GiB` Hot GPU Experts `27/48` + `1.59 GiB` `q8_0` KV + `0.55 GiB` Compute Scratch)
     - *Physical GPU Card Ceiling (`w/ 1.25 GiB OS/DWM Reserve`):* `15.89 / 16.00 GiB` (`0.11 GiB` hard margin preventing DX12 shared-memory demotion)
     - *Host DDR5-6400 Cold-Expert Pool:* `7.26 / 60.00 GiB` (`21/48` cold expert FFN layers via `--n-cpu-moe 21`; `3.2B / 35.0B` = `1.81 GiB` active weights routed per token; `102.4 GB/s` theoretical peak for dual-channel 64-bit DDR5-6400 = `2 * 8 B * 6.4 GT/s`).
+
+### 1.5 60-Second Reproducible Open-Core Benchmarks (`/bench.html`)
+- **URL:** https://veristrux.com/bench.html
+- **Domain:** Self-contained, offline Python 3.10+ stdlib verification harness for all three Veristrux MIT open-core packages (zero network calls, zero API keys, zero third-party dependencies).
+- **Reproducible Suites:**
+  - `iron-veil-core selftest`: `11/11` prompt-injection, Unicode Tag (`U+E0000`–`U+E007F`), Trojan-Source Bidi (`CVE-2021-42574`), hidden DOM lure, and Priority-1 repo-trap quarantine checks (`~0.022 ms/scrub`).
+  - `ue5-doctor selftest`: `10/10` UnrealBuildTool `LNK2019` `.h` Public vs `.cpp` Private module attribution, `DefaultEngine.ini` Desktop Deferred vs OpenXR 90 Hz VRAM budget checks, and `.uproject` plugin bloat trims (`~0.020 ms/check`).
+  - `<=350`-Line AST Symbol-Map Read Windowing: Measured `77.6–92.2%` per-read context reduction vs full-file dumps while preserving exact `Lstart-Lend` function/class coordinates.
+  - `silicon-tuner-core selftest`: Deterministic `1,610,612,736`-element GQA KV-cache byte math and `16 GiB` physical VRAM (`1.25 GiB` OS/DWM reserve separated) MoE split verification.
 
 ---
 

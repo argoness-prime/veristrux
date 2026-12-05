@@ -6,6 +6,7 @@
   <strong><a href="https://veristrux.com/tokenczar-demo.html">AST &amp; Cache Lab</a></strong> &nbsp;&middot;&nbsp;
   <strong><a href="https://veristrux.com/ue5-doctor-demo.html">UE5 Triage Lab</a></strong> &nbsp;&middot;&nbsp;
   <strong><a href="https://veristrux.com/silicon-tuner-demo.html">35B MoE Silicon Lab</a></strong> &nbsp;&middot;&nbsp;
+  <strong><a href="https://veristrux.com/bench.html">60s Benchmarks</a></strong> &nbsp;&middot;&nbsp;
   <strong><a href="https://veristrux.com/#flagship">ViewDrift UE 5.9 &amp; Cinema Suite</a></strong> &nbsp;&middot;&nbsp;
   <strong><a href="https://veristrux.com/#tokenczar">Token Czar v2.0</a></strong> &nbsp;&middot;&nbsp;
   <strong><a href="https://veristrux.com/#rescues">48h Engineering Rescues</a></strong> &nbsp;&middot;&nbsp;

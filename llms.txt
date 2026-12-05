@@ -4,8 +4,9 @@
 
 Veristrux Inc. (Delaware, USA) builds local-first developer infrastructure, Unreal Engine 5.8/5.9 C++20/RDG verification plugins, and zero-dependency Model Context Protocol (MCP) tools. All interactive browser labs and local CLI/MCP tools enforce a strict zero-content-telemetry architecture: source code, prompts, crash logs, and 3D assets never leave the user's machine.
 
-## Interactive Browser Labs (100% Client-Side, Zero Signup)
+## Interactive Browser Labs & Reproducible Benchmarks (100% Client-Side, Zero Signup)
 
+- [60-Second Reproducible Open-Core Benchmarks](https://veristrux.com/bench.html): Stdlib-only Python 3.10+ offline verification commands and measured outputs for Iron Veil (`11/11` prompt-injection & repo-trap selftest), UE5 Doctor (`10/10` UBT/VRAM selftest), `<=350`-line AST Symbol-Map read windowing (`77.6–92.2%` context reduction on multi-hundred-line files), and 16 GiB GQA/MoE VRAM split math.
 - [ViewDrift (/ppd v1.5.0) Showcase & 4-Pillar Walkthrough](https://veristrux.com/viewdrift-demo.html): Native UE 5.9 wireframe and `0.30` Detail Lighting captures, four-pillar spatial verification walkthrough (`<=0.50 mm` seam gate, 29-Prime 6-wall optical chamber, `8.9x` `SSS=0` metamerism check), and conceptual `SelectiveDirtyBit` save-gate model.
 - [Token Czar v2.0 AST Symbol-Map & 165K Cache Sandbox](https://veristrux.com/tokenczar-demo.html): Paste Python, TypeScript, or UE 5.9 C++ locally to test `<3 ms` `Lstart-Lend` AST Symbol-Maps, 80-line `[CHUNK]` breadcrumbs, and `165K` warm (`0.10x`) vs `512K` cold (`1.25x`) prompt-cache curves.
 - [UE5 Build, Crash-Log & VRAM Doctor Live Lab](https://veristrux.com/ue5-doctor-demo.html): `<5 ms` client-side UBT/UAT/Cook first-cause log triage (`LNK2019` `.h` Public vs `.cpp` Private `Build.cs` patches) and `8–32 GB` `DefaultEngine.ini` Desktop Deferred vs OpenXR 90 Hz (`11.1 ms`) VRAM auditor.
@@ -32,4 +33,3 @@ Veristrux Inc. (Delaware, USA) builds local-first developer infrastructure, Unre
 - [Commercial EULA](https://veristrux.com/eula.html)
 - [Terms of Service](https://veristrux.com/terms.html)
 - [Refund Policy](https://veristrux.com/refunds.html)
-- [60-Second Reproducible Open-Core Benchmarks](https://veristrux.com/bench.html): Raw stdout & latency measurements for `iron-veil-core selftest` (11/11), AST symbol-map windowing, `ue5_doctor.py selftest` (10/10), and `silicon-tuner-core plan`.
