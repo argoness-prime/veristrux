@@ -98,6 +98,9 @@ Polar.sh and itch.io act as Merchants of Record handling global tax/VAT and inst
 | **Token Czar v2.0 Pro — Annual** | Subscription (3 seats, auto-renews) | **$99.00/yr** | https://buy.polar.sh/polar_cl_KSAXMopVcA5GpMzvdBdYele9VoPhtoCRFn94j0dlvN6 |
 | **Token Czar v2.0 Pro — Monthly** | Subscription (2 seats, auto-renews) | **$12.00/mo** | https://buy.polar.sh/polar_cl_dQXZToDEEbTQFeeGtSXEsnAQ34XAFUBWAEMwU0FsX9X |
 | **Token Czar v2.0 Lite (.exe)** | Free Windows 10/11 Host | **$0.00** | https://github.com/argoness-prime/veristrux/releases/download/tokenczar-v2.0.0/TokenCzar-Setup-v2.0.0.exe |
+| **Veristrux LocalAI v2.1.0 (.exe)** | Free Community + 12h Pro Trial (Win x64) | **$0.00** | https://github.com/argoness-prime/veristrux/releases/download/localai-v2.1.0/VeristruxLocalAI-v2.1.0-Setup.exe |
+| **Veristrux LocalAI v2.1 — Pro** | Perpetual Offline `VLAI2` Key (2 Seats) | **$59.00** | https://buy.polar.sh/polar_cl_R6b9CI3afMr8qdFETOMDnpny7GyrRhD3HBmmK0PoD4K |
+| **Veristrux LocalAI v2.1 — Studio** | Perpetual Offline `VLAI2` Key (5 Seats) | **$199.00** | https://buy.polar.sh/polar_cl_DHLXI4qqwScncu5HNr9cvNuYRlXlCULhl9Hmq3RCCBD |
 | **UE 5.9 Cinema Capture & `-15.5 LUFS` Kit** | One-time Studio ZIP | **$49.00** (Polar) / **$29.00** (itch.io) | https://buy.polar.sh/polar_cl_PD2J6tSXYKF8gG2KDYvfKRU2t28wIo0Zs8EF71r1Tgz · https://argoness-prime.itch.io/ue59-cinema-capture-kit |
 | **Hybrid Silicon Local-AI Tuner Pro (`v1.2`)** | One-time Commercial Python ZIP | **$24.00** | https://buy.polar.sh/polar_cl_TVRrxqrnOe6dEY5t90PvtwiVR38yJ1vzYBGBE249JMB |
 | **Iron Veil + Token Miser Pro (`v1.4`)** | One-time Commercial Python ZIP | **$29.00** (Polar) / **$5.00** (itch.io) | https://buy.polar.sh/polar_cl_Ky48B8SjP7hSa6M4IvWtVEC5bTYDogxVcO7t148TQ9i · https://argoness-prime.itch.io/iron-veil-token-miser-pro |
