@@ -81,8 +81,8 @@
       <p id="sku-line">Your commercial ZIP archive is dispatched to the email address on your receipt.</p>
       <p>Need delivery to an alternate developer email or a custom team invoice? Write to <a href="mailto:argoness@veristrux.com?subject=Veristrux%20Order%20Fulfillment">argoness@veristrux.com</a> with your transaction ID.</p>
 
-      <h3 style="color: var(--ink); font-family: Georgia, serif; font-weight: 400; margin-top: 28px;">Commercial ZIP Quickstart</h3>
-      <pre><code># Extract your downloaded commercial archive and install offline:
+      <h3 id="quickstart-title" style="color: var(--ink); font-family: Georgia, serif; font-weight: 400; margin-top: 28px;">Commercial ZIP Quickstart</h3>
+      <pre><code id="quickstart-code"># Extract your downloaded commercial archive and install offline:
 pip install .
 python -m pytest -q</code></pre>
 
@@ -110,6 +110,7 @@ python -m pytest -q</code></pre>
         "ue59-cinema-kit": "Veristrux UE 5.9 Standalone -game Capture & -15.5 LUFS Toolkit",
         "tokenczar-pro-monthly": "Veristrux Token Czar v2.0 Pro (Monthly Subscription)",
         "tokenczar-pro-annual": "Veristrux Token Czar v2.0 Pro (Annual 3-Seat License)",
+        "localai-solo": "Veristrux LocalAI v2.1 — Solo License (1 Seat, Perpetual)",
         "localai-pro": "Veristrux LocalAI v2.1 — Pro License (2 Seats, Perpetual)",
         "localai-studio": "Veristrux LocalAI v2.1 — Studio License (5 Seats, Perpetual)",
         "rescue-ue5-249": "Veristrux 48-Hour UE 5.8/5.9 Cook, RDG & OpenXR 90 Hz Rescue ($249)",
@@ -119,6 +120,16 @@ python -m pytest -q</code></pre>
         "commission-3d": "Veristrux Virtual Studio — 3D Character / UE 5.9 Control Rig Commission Deposit"
       };
       var isService = sku && (sku.indexOf("rescue-") === 0 || sku.indexOf("commission-") === 0);
+      var isLocalAi = sku && sku.indexOf("localai-") === 0;
+      if (isLocalAi) {
+        document.getElementById("quickstart-title").textContent = "Veristrux LocalAI Activation Quickstart";
+        document.getElementById("quickstart-code").textContent =
+          "1. Download VeristruxLocalAI-v2.1.1-Setup.exe:\n" +
+          "   https://github.com/argoness-prime/veristrux/releases/tag/localai-v2.1.1\n\n" +
+          "2. Copy the signed VLAI2.<payload>.<sig> key sent to your receipt email.\n\n" +
+          "3. Open Veristrux LocalAI -> IDE Connectors & License -> Paste Key -> Activate\n" +
+          "   (100% offline Ed25519 verification — zero phone-home).";
+      }
       if (sku && names[sku]) {
         document.getElementById("sku-line").textContent = isService
           ? "Booking received for " + names[sku] + ". Reply to your receipt or email argoness@veristrux.com with your logs, stripped repro, or 3D reference sheet to kick off the milestone."
