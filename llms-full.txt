@@ -99,7 +99,7 @@ Polar.sh and itch.io act as Merchants of Record handling global tax/VAT and inst
 | **Token Czar v2.0 Pro — Monthly** | Subscription (2 seats, auto-renews) | **$12.00/mo** | https://buy.polar.sh/polar_cl_dQXZToDEEbTQFeeGtSXEsnAQ34XAFUBWAEMwU0FsX9X |
 | **Token Czar v2.0 Lite (.exe)** | Free Windows 10/11 Host | **$0.00** | https://github.com/argoness-prime/veristrux/releases/download/tokenczar-v2.0.0/TokenCzar-Setup-v2.0.0.exe |
 | **Veristrux LocalAI v2.1.1 (.exe)** | Free Direct Chat + 12h Full Trial (Win x64) | **$0.00** | https://github.com/argoness-prime/veristrux/releases/download/localai-v2.1.1/VeristruxLocalAI-v2.1.1-Setup.exe |
-| **Veristrux LocalAI v2.1 — Solo** | Perpetual Offline `VLAI2` Key (1 Seat, Launch) | **$4.99** | https://buy.polar.sh/polar_cl_VymNx92rAUkb2pamQmECblN2souGVm0cbwdwE1n0aGH |
+| **Veristrux LocalAI v2.1 — Solo** | Perpetual Offline `VLAI2` Key (1 Seat, Christmas Sale through Dec 27; `$3` off `$4.99` auto-applied / `XMAS199`) | **$1.99** (`$4.99` after Dec 27) | https://buy.polar.sh/polar_cl_VymNx92rAUkb2pamQmECblN2souGVm0cbwdwE1n0aGH |
 | **Veristrux LocalAI v2.1 — Pro** | Perpetual Offline `VLAI2` Key (2 Seats) | **$59.00** | https://buy.polar.sh/polar_cl_R6b9CI3afMr8qdFETOMDnpny7GyrRhD3HBmmK0PoD4K |
 | **Veristrux LocalAI v2.1 — Studio** | Perpetual Offline `VLAI2` Key (5 Seats) | **$199.00** | https://buy.polar.sh/polar_cl_DHLXI4qqwScncu5HNr9cvNuYRlXlCULhl9Hmq3RCCBD |
 | **UE 5.9 Cinema Capture & `-15.5 LUFS` Kit** | One-time Studio ZIP | **$49.00** (Polar) / **$29.00** (itch.io) | https://buy.polar.sh/polar_cl_PD2J6tSXYKF8gG2KDYvfKRU2t28wIo0Zs8EF71r1Tgz · https://argoness-prime.itch.io/ue59-cinema-capture-kit |
